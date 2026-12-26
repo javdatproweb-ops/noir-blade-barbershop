@@ -1,10 +1,24 @@
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { HomeClient } from "@/components/site/HomeClient";
+import { MOCK_BARBERS, MOCK_REVIEWS, MOCK_SERVICES } from "@/lib/mock-data";
+
 export default function HomePage() {
+  const botUsername =
+    process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "noir_blade_bot";
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#09090B] text-[#F4F4F5]">
-      <div className="text-center space-y-4">
-        <p className="text-xs uppercase tracking-[0.35em] text-[#C9A96E]">NOIR BLADE</p>
-        <h1 className="text-5xl font-serif">Инициализация проекта завершена</h1>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main>
+        <HomeClient
+          services={MOCK_SERVICES}
+          barbers={MOCK_BARBERS}
+          reviews={MOCK_REVIEWS}
+          botUsername={botUsername}
+        />
+      </main>
+      <Footer />
+    </>
   );
 }

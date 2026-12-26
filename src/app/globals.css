@@ -4,11 +4,16 @@
   --bg: #09090b;
   --surface: #111114;
   --surface-elevated: #17171c;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.09);
   --text: #f4f4f5;
   --text-muted: #a1a1aa;
   --accent: #c9a96e;
   --accent-hover: #dfc088;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
 }
 
 html {
@@ -24,9 +29,40 @@ body {
   overflow-x: hidden;
 }
 
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
